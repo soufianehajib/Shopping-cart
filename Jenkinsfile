@@ -7,11 +7,13 @@ pipeline {
                 sh 'mvn clean compile -DskipTests=true'
             }
         }
-	stage('sonarqube'){
-	     withSonarQubeEnv('sonar-server') { 
+
+        stage('sonarqube') {
+            steps {
+                withSonarQubeEnv('sonar-server') {
                     sh 'mvn sonar:sonar'
                 }
-
-	}
+            }
+        }
     }
 }
